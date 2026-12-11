@@ -17,14 +17,15 @@ The Node.js server is the application/server layer. The official Audar GGUF infe
 - Enough free RAM and storage for the model and codec
 
 ## Install on Termux
-Run:
+Run these commands from the project directory in Termux:
 ```bash
 bash install-termux.sh
-npm start
+bash setup-debian.sh
+proot-distro login debian -- bash -lc 'cd /root/sntts && . .venv/bin/activate && PYTHON=python node server.js'
 ```
 Open `http://127.0.0.1:8787`.
 
-**Android note:** PyTorch and llama-cpp-python do not provide reliable pip wheels for every Android/Termux environment. If their installation fails, use a Debian userspace with proot-distro, install Node.js and Python inside Debian, then run the same app there. The app itself remains Node.js. Do not assume model inference works until the worker reports ready.
+The setup uses Debian inside proot because the model's official inference path depends on PyTorch, llama-cpp-python, and NeuCodec. The web app and HTTP server are Node.js; the small persistent Python worker is only the model runtime. The first dependency install compiles llama-cpp-python and can take a while. First launch downloads the model and codec. Do not assume inference is ready until the status indicator says the model is ready.
 
 ## Voice input
 Upload a clean WAV voice reference (about 5–15 seconds) and enter its exact transcript. The model uses zero-shot reference conditioning. Use a voice you own or have permission to use. The model output is 24 kHz WAV.
