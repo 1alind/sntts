@@ -2,10 +2,10 @@
 set -e
 cd "$(dirname "$0")"
 pkg update -y
-pkg install -y nodejs python git clang cmake make rust libsndfile ffmpeg
-npm install
-python -m pip install --upgrade pip setuptools wheel
-python -m pip install -r requirements.txt
+pkg install -y proot-distro git
+if ! proot-distro list | grep -q '^  debian'; then
+  proot-distro install debian
+fi
 echo
-echo "Dependencies installed. Run: npm start"
-echo "If PyTorch or llama-cpp-python wheels are unavailable on Android, see README for Debian/proot."
+echo "Debian userspace installed."
+echo "Now run: bash setup-debian.sh"
