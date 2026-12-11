@@ -1,0 +1,10 @@
+{
+  "name": "sntts-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Arabic expressive TTS using Audar-TTS-V1-Flash",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^5.1.0", "multer": "^2.0.2" }
+}
