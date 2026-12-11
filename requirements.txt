@@ -1,0 +1,6 @@
+torch
+llama-cpp-python
+neucodec
+soundfile
+librosa
+huggingface_hub
