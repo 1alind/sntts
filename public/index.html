@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111218"><title>SNTTS | Audar Flash</title>
+<style>
+:root{color-scheme:dark;--bg:#111218;--panel:#1b1d26;--line:#30333f;--muted:#9a9dab;--txt:#f5f3ef;--gold:#d9b276;--gold2:#a77b42;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#453622 0,transparent 38%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:25px 16px 55px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:35px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border:1px solid var(--gold2);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:22px;font-weight:800}.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}.status{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:8px 11px;border-radius:50px}.led{display:inline-block;width:7px;height:7px;background:#b68d51;border-radius:50%;margin-left:6px}h1{font-size:clamp(28px,6vw,43px);margin:0 0 8px;line-height:1.4}.intro{color:var(--muted);line-height:1.9;margin:0 0 24px}.panel{background:linear-gradient(145deg,#20222c,#191b23);border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0}.label{display:block;color:#d2d1d5;font-size:13px;margin-bottom:9px}textarea,input[type=text]{width:100%;background:#11131a;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:14px;font:16px/1.9 system-ui;outline:none}textarea{min-height:180px;resize:vertical}textarea:focus,input:focus{border-color:var(--gold2)}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin:8px 0}.upload{display:block;border:1px dashed #6e5a3d;background:#171820;border-radius:12px;padding:15px;color:#d5c3a5;font-size:13px}.upload input{display:block;width:100%;margin-top:10px;color:var(--muted)}audio{width:100%;margin-top:12px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tag{border:1px solid #51432f;background:#29251e;color:#e5c795;border-radius:30px;padding:8px 11px;font-size:12px}.btn{border:1px solid var(--line);border-radius:11px;padding:13px 17px;background:#282a34;color:var(--txt);font:600 14px system-ui}.primary{background:linear-gradient(120deg,#e0bd7e,#ae8148);border:0;color:#17130d;flex:1}.actions{display:flex;gap:10px;margin-top:17px}.btn:disabled{opacity:.55}.notice{font-size:12px;color:#c2ad89;background:#282319;border-radius:10px;padding:11px;line-height:1.8;margin-top:15px}.err{color:var(--red);font-size:13px;white-space:pre-wrap;margin-top:12px}.result{display:none;margin-top:16px;border:1px solid #635036;background:#191811;border-radius:13px;padding:15px}.result.show{display:block}.download{display:inline-block;color:var(--gold);margin-top:12px;font-size:13px}.foot{text-align:center;color:#666a76;font-size:11px;margin-top:26px}@media(max-width:560px){main{padding:18px 13px 40px}.panel{padding:14px}.head{margin-bottom:26px}}
+</style></head>
+<body><main>
+<header class="head"><div class="brand"><div class="logo">S</div><div><b>SNTTS</b><small>AUDAR FLASH · LOCAL STUDIO</small></div></div><div class="status"><i class="led"></i><span id="status">يتصل بالخادم…</span></div></header>
+<h1>صوتٌ له حضور.</h1><p class="intro">تحويل النص العربي إلى أداء صوتي تعبيري باستخدام Audar-TTS-V1-Flash، محلياً على جهازك.</p>
+<section class="panel">
+<label class="label" for="text">النص المراد تحويله</label><textarea id="text" maxlength="6000" placeholder="اكتب النص بالفصحى. يمكنك إضافة وسوم الأداء داخل النص..."></textarea>
+<div class="tags" id="tags"></div><p class="hint">اضغط على وسم لإضافته إلى موضع المؤشر. الوسوم جزء من النموذج وليست مؤثرات صوتية لاحقة.</p>
+</section>
+<section class="panel">
+<label class="label" for="reference">عينة الصوت المرجعية (WAV)</label>
+<label class="upload">ارفع تسجيلاً لصوت رجولي عميق تريد محاكاة خامته.
+<input id="reference" type="file" accept=".wav,audio/wav">
+</label><audio id="preview" controls hidden></audio>
+<p class="hint">عينة واضحة من 5 إلى 15 ثانية، بصوت منفرد ومن دون موسيقى. النموذج يستخدمها لاستنساخ نبرة الصوت. استخدم صوتك أو صوتاً لديك إذن باستخدامه.</p>
+<label class="label" for="refText" style="margin-top:17px">النص المنطوق في العينة</label>
+<input id="refText" type="text" placeholder="اكتب حرفياً ما يقوله التسجيل">
+</section>
+<section class="panel">
+<div class="notice">المحرك: Audar-TTS-V1-Flash Q4_K_M + NeuCodec · CPU · 24 kHz WAV. أول تشغيل ينزّل ملفات النموذج والـcodec، وقد يستغرق وقتاً ومساحة تخزين.</div>
+<div class="actions"><button class="btn primary" id="go">توليد الصوت</button><button class="btn" id="clear">مسح</button></div>
+<div class="err" id="error"></div><div class="result" id="result"><b>اكتمل التوليد</b><audio id="player" controls></audio><a id="download" class="download" download>تحميل ملف WAV</a></div>
+</section>
+<p class="foot">SNTTS · يعمل محلياً · لا يرسل النص أو الصوت إلى واجهة سحابية</p></main>
+<script>
+const $=id=>document.getElementById(id), text=$("text"), tags=["[whispers]","[excited]","[laughs]","[curious]","[sighs]","[exhales]","[sarcastic]","[mischievously]"];
+for(const tag of tags){const b=document.createElement("button");b.className="tag";b.type="button";b.textContent=tag;b.onclick=()=>{const a=text.selectionStart,z=text.selectionEnd;text.setRangeText(" "+tag+" ",a,z,"end");text.focus()};$("tags").appendChild(b)}
+$("reference").addEventListener("change",()=>{const f=$("reference").files[0];if(f){$("preview").src=URL.createObjectURL(f);$("preview").hidden=false}});
+async function check(){try{const r=await fetch("/api/status"),d=await r.json();$("status").textContent=d.model_ready?"النموذج جاهز":d.error?"خطأ في تحميل النموذج":"جارٍ تحميل Audar Flash…"}catch{$("status").textContent="الخادم غير متصل"}}
+$("go").onclick=async()=>{const f=$("reference").files[0];$("error").textContent="";$("result").classList.remove("show");if(!text.value.trim())return $("error").textContent="اكتب النص أولاً.";if(!f)return $("error").textContent="ارفع عينة WAV للصوت المرجعي.";if(!$("refText").value.trim())return $("error").textContent="اكتب تفريغ العينة الصوتية.";const b=$("go");b.disabled=true;b.textContent="النموذج يولّد الصوت…";try{const form=new FormData();form.append("text",text.value);form.append("ref_text",$("refText").value);form.append("reference",f);const r=await fetch("/api/tts",{method:"POST",body:form});const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"فشل التوليد");$("player").src=d.audio_url;$("download").href=d.audio_url;$("download").textContent="تحميل WAV · "+d.seconds+" ثانية";$("result").classList.add("show");$("player").play().catch(()=>{})}catch(e){$("error").textContent=e.message}finally{b.disabled=false;b.textContent="توليد الصوت"}};
+$("clear").onclick=()=>{text.value="";$("refText").value="";$("error").textContent="";$("result").classList.remove("show")};
+check();setInterval(check,5000);
+</script></body></html>
