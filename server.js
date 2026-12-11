@@ -10,7 +10,7 @@ const ROOT = __dirname, DATA = path.join(ROOT, "data");
 const UPLOADS = path.join(DATA, "references"), OUTPUTS = path.join(DATA, "outputs");
 for (const dir of [UPLOADS, OUTPUTS]) fs.mkdirSync(dir, { recursive: true });
 const app = express(), PORT = Number(process.env.PORT || 8787);
-const HOST = process.env.HOST || "127.0.0.1", PYTHON = process.env.PYTHON || "python";
+const HOST = process.env.HOST || "127.0.0.1", PYTHON = process.env.PYTHON || "python3";
 app.use(express.json({ limit: "1mb" }));
 app.use("/outputs", express.static(OUTPUTS, { fallthrough: false, setHeaders(res) { res.setHeader("Content-Type", "audio/wav"); } }));
 app.use(express.static(path.join(ROOT, "public")));
